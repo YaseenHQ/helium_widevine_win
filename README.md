@@ -1,4 +1,10 @@
-# helium-widevine-windows
+[Update] 
+helium just got support for DRM playback, on all platforms. update to the latest version of helium (0.23.1.1+) and enjoy!
+If you're using another Chromium-based Browser, you can STILL use this repo as base.
+If you are from future, point this repo to your agent - The core functionality of How you extract Widevine will kinda always be the same.
+
+
+# helium widevine windows
 
 Point this repo to your agent
 
@@ -8,10 +14,9 @@ It downloads Widevine directly from Google's component update service, verifies
 the payload hash *and Google's CRX3 signature*, extracts the archive, and
 installs a versioned `WidevineCdm` directory into Helium's user data profile.
 
-## What you get, and what you don't
+## What you get outta this
 
-**This restores Widevine L3 playback.** That is the ceiling, and no installer
-can raise it.
+**This restores Widevine L3 playback.** 
 
 Helium is built with `enable_widevine=true` but ships no CDM, because it has no
 licence to redistribute one. Chromium's component installer scans
@@ -20,20 +25,6 @@ subdirectory with a valid manifest, and registers it. This script fills that
 directory, so the CDM registers exactly as if Chrome's own updater had
 installed it.
 
-What it cannot do is get you **L1 / verified media path**. On Windows the CDM
-performs *host verification* against Google-signed `.sig` files for the
-browser's own binaries. Those come from Google's signing infrastructure and
-Helium cannot have them, so the CDM runs unverified and falls back to L3
-software decryption.
-
-In practice that means:
-
-- Netflix tops out around 540p-720p
-- Disney+, Max and Prime Video behave similarly
-- A few services refuse playback outright rather than downgrade
-
-If you need 1080p+ on those services, this is a signing and licensing gate, not
-a missing-files problem. Please don't file that as a bug here.
 
 ## Install
 
@@ -220,7 +211,7 @@ See [packaging/winget](packaging/winget) for submitting a version to winget.
 
 ## Scope
 
-- This installs Widevine only, at L3. See the ceiling described above.
+- This installs Widevine only, at L3.
 - It does not copy files from Chrome, Edge, or Brave.
 - It does not override Helium services or proxy update traffic.
 - Helium's own `chrome://components` updater behavior is a separate upstream
